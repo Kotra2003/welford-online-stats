@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Online Mean & Variance (Welford)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Online Mean & Variance</h1>
+      <p class="sub">Interactive demo of <b>Welford’s algorithm</b> for incremental mean and variance updates.<br>
+      Constant time, constant memory, and improved numerical stability.</p>
+    </header>
+
+    <section class="panel">
+      <div class="controls">
+        <input id="x" type="number" step="any" placeholder="Enter a number (e.g. 3.14)" />
+        <button class="primary" id="addBtn">Add</button>
+        <button id="resetBtn">Reset</button>
+        <span id="status" class="pill">ready</span>
+        <button id="verifyBtn" title="Batch check for accuracy (testing only)">Verify (batch)</button>
+      </div>
+
+      <div class="stats">
+        <div class="card"><div class="label">Count (n)</div><div id="n" class="value mono">0</div></div>
+        <div class="card"><div class="label">Mean (online)</div><div id="mean" class="value mono">—</div></div>
+        <div class="card"><div class="label">Population variance</div><div id="varp" class="value mono">—</div></div>
+        <div class="card"><div class="label">Sample variance</div><div id="vars" class="value mono">—</div></div>
+        <div class="card"><div class="label">Population SD</div><div id="sdp" class="value mono">—</div></div>
+        <div class="card"><div class="label">Sample SD</div><div id="sds" class="value mono">—</div></div>
+      </div>
+
+      <details>
+        <summary>Show current list (for testing)</summary>
+        <div id="list" class="list mono muted"></div>
+      </details>
+    </section>
+
+    <section class="panel formulas">
+      <div class="label">Reference formulas</div>
+      <pre class="mono muted">
+meanₙ = meanₙ₋₁ + (xₙ − meanₙ₋₁) / n
+δ = x − meanₙ₋₁
+meanₙ = meanₙ₋₁ + δ / n
+δ₂ = x − meanₙ
+M2ₙ = M2ₙ₋₁ + δ * δ₂
+variance_pop = M2ₙ / n
+variance_sample = M2ₙ / (n − 1)
+      </pre>
+    </section>
+
+    <footer class="foot">
+      <p>Built by <b>Aleksa Kotroman</b> • Based on Welford’s method (1962).  
+      Code available on <a href="https://github.com" target="_blank">GitHub</a>.</p>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

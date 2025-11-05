@@ -1,0 +1,136 @@
+:root {
+  --bg: #0b0d12;
+  --card: #131722;
+  --muted: #9aa3af;
+  --text: #e5e7eb;
+  --accent: #5eead4;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+body {
+  margin: 0;
+  font: 500 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+  background: radial-gradient(1200px 600px at 20% -10%, #0e162a 0%, #0b0d12 55%) no-repeat, var(--bg);
+  color: var(--text);
+}
+
+.wrap {
+  max-width: 960px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+h1 {
+  font-size: 32px;
+  margin-bottom: 4px;
+}
+
+.sub {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid #1f2937;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+  margin-bottom: 20px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+input[type="number"] {
+  background: #0f1420;
+  border: 1px solid #253046;
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 10px;
+  width: 200px;
+}
+
+button {
+  background: #1f2937;
+  border: 1px solid #2b3548;
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button.primary {
+  background: #0e7490;
+  border-color: #0ea5b7;
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.pill {
+  background: #0f1420;
+  border: 1px solid #2b3548;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: #b6c0cc;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.card {
+  background: #0f1420;
+  border: 1px solid #222b3f;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.label {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.value {
+  font-size: 22px;
+  margin-top: 6px;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Consolas, Menlo, monospace;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.list {
+  margin-top: 8px;
+  max-height: 160px;
+  overflow: auto;
+  border: 1px dashed #27324a;
+  border-radius: 10px;
+  padding: 8px;
+}
+
+.foot {
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
